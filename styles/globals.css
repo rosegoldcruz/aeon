@@ -1,0 +1,64 @@
+:root {
+  --background: #060607;
+  --foreground: #e9e9ec;
+
+  --aeon-gold: #d8b45b;
+  --aeon-gold-soft: rgba(216, 180, 91, 0.55);
+  --aeon-shadow: #020203;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(1200px 900px at 50% 10%, rgba(216, 180, 91, 0.12), transparent 55%),
+    linear-gradient(180deg, #060607, #030304);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+.aeon-matte {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.16);
+  letter-spacing: -0.04em;
+}
+
+.aeon-spotlight {
+  position: absolute;
+  inset: 0;
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(120deg, rgba(244, 240, 231, 0.95), rgba(216, 180, 91, 0.92), rgba(244, 240, 231, 0.92));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-mask-image: radial-gradient(240px 240px at var(--aeon-cx, 50%) var(--aeon-cy, 50%), rgba(0, 0, 0, 1), rgba(0, 0, 0, 0) 72%);
+  mask-image: radial-gradient(240px 240px at var(--aeon-cx, 50%) var(--aeon-cy, 50%), rgba(0, 0, 0, 1), rgba(0, 0, 0, 0) 72%);
+}
+
+.aeon-perspective {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.aeon-depth-plane {
+  transform: translateZ(70px);
+}
+
+::selection {
+  background: rgba(216, 180, 91, 0.25);
+}
+
+.aeon-3d {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.aeon-ui {
+  position: relative;
+  z-index: 10;
+}
